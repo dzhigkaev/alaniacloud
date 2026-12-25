@@ -61,10 +61,12 @@ supply-chain best practices:
 │   └── favicon.svg, favicon-32.png, apple-touch-icon.png
 ├── resume/
 │   └── TimurDjigkaevDevopsCV.pdf  # Resume
+├── redesign/index.html            # Original prototype of this design (not deployed)
 ├── tests/
 │   ├── site.spec.js               # Playwright smoke tests (npm test)
 │   └── serve.js                   # Local server with the production CSP and headers
 ├── playwright.config.js
+├── package.json                   # Test tooling (Playwright)
 ├── .github/
 │   ├── workflows/deploy.yaml      # CI/CD: OIDC deploy to S3 + CloudFront invalidation
 │   └── dependabot.yml             # Weekly dependency & action updates
@@ -109,7 +111,8 @@ Deployment is fully automated. Pushing to `main` triggers
 [`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml):
 
 1. **Authenticate** to AWS via OIDC (assume the deploy IAM role — no stored keys).
-2. **Sync** `index.html`, `assets/`, and `resume/` to the private S3 bucket.
+2. **Upload** `index.html`, `robots.txt`, `sitemap.xml`, `assets/`, and
+   `resume/` to the private S3 bucket. Nothing else in the repo is deployed.
 3. **Invalidate** the CloudFront cache so changes go live immediately.
 
 ---
