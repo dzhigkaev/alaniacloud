@@ -327,6 +327,7 @@ test.describe('content and links', () => {
       links.map((a) => ({ href: a.href, target: a.target, rel: a.rel })));
     expect([...new Set(external.map((l) => l.href))].sort()).toEqual([
       'https://github.com/dzhigkaev',
+      'https://github.com/dzhigkaev/alaniacloud',
       'https://t.me/Djigkaev',
       'https://www.credly.com/users/timur-dzhigkaev/badges#credly',
       'https://www.linkedin.com/in/djigkaev',
@@ -366,6 +367,25 @@ test.describe('content and links', () => {
       'CKAD: Certified Kubernetes Application Developer', 'HashiCorp Certified: Terraform Associate (003)',
       'AWS Certified Solutions Architect - Associate', '© 2026 Timur Djigkaev. All rights reserved.',
     ]) expect(text, fact).toContain(fact);
+  });
+
+  test('experience lists each role from the resume, newest first', async ({ page }) => {
+    await page.goto('/');
+    const roles = page.locator('#experience .role');
+    await expect(roles.locator('.role-title')).toHaveText(['Platform Engineer', 'DevOps Engineer', 'Automation Engineer']);
+    await expect(roles.locator('.role-org')).toHaveText([/^Meta ·/, /^McKesson ·/, /^First American Title ·/]);
+    await expect(roles.locator('.role-dates')).toHaveText(['Aug 2021 – Present', 'Mar 2020 – Aug 2021', 'Jan 2019 – Mar 2020']);
+  });
+
+  test('each stat widget links to the work behind its number', async ({ page }) => {
+    await page.goto('/');
+    const widgets = await page.$$eval('.widget', (els) =>
+      els.map((a) => ({ href: a.getAttribute('href'), num: a.querySelector('.num')?.textContent })));
+    expect(widgets.map((w) => w.href)).toEqual(['#experience', '#proj-cost', '#proj-3tier']);
+    // the project a percentage links to shows that same percentage
+    for (const { href, num } of widgets.slice(1)) {
+      await expect(page.locator(`${href} > .metrics .metric b`, { hasText: num || '' })).toBeVisible();
+    }
   });
 
   test.describe('without JavaScript', () => {
