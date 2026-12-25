@@ -44,3 +44,5 @@ CLAUDE.md
 
 # Claude Code local config & skills (keep private)
 .claude/
+# Codex local project instructions (keep private)
+AGENTS.md
