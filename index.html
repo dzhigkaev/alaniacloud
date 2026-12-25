@@ -26,6 +26,7 @@
   "@type": "Person",
   "name": "Timur Djigkaev",
   "jobTitle": "DevOps / Platform Engineer",
+  "worksFor": { "@type": "Organization", "name": "Meta" },
   "url": "https://alaniacloud.com",
   "email": "mailto:timur.djigkaev@gmail.com",
   "address": {
@@ -195,9 +196,35 @@
 
   /* ===== Widgets ===== */
   .widgets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-  .widget{border-radius:var(--radius-lg);padding:14px;text-align:left}
+  .widget{border-radius:var(--radius-lg);padding:14px;text-align:left;transition:transform .15s}
+  .widget:active{transform:scale(.96)}
   .widget .num{font-family:var(--rounded);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--tint)}
   .widget .lbl{font-size:12px;color:var(--secondary);margin-top:6px;font-weight:500;line-height:1.25}
+  /* each widget links to the work behind its number, like a widget opening its app */
+  .widget .chev{position:absolute;top:14px;right:12px;width:12px;height:12px}
+
+  /* ===== Experience: tenure bar (iOS Storage style) + roles ===== */
+  .career{padding:16px 18px 4px}
+  .timeline{display:flex;gap:3px}
+  .tl{display:flex;flex-direction:column;gap:6px;min-width:0}
+  /* months in each role, so the bar shows tenure at a glance */
+  .tl.at-fat{flex:14 1 0}.tl.at-mck{flex:17 1 0}.tl.at-meta{flex:64 1 0}
+  .tl i{display:block;height:12px;border-radius:2px;background:var(--blue)}
+  .tl:first-child i{border-radius:6px 2px 2px 6px}
+  .tl:last-child i{border-radius:2px 6px 6px 2px}
+  .tl-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:var(--secondary);font-variant-numeric:tabular-nums}
+  .at-mck i,.role-dot.at-mck{opacity:.6}
+  .at-fat i,.role-dot.at-fat{opacity:.32}
+  .roles{margin-top:10px}
+  .role{
+    display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:12px;
+    grid-template-areas:"dot title" ". org" ". dates";padding:12px 0;position:relative
+  }
+  .role + .role::before{content:"";position:absolute;top:0;right:0;left:22px;height:.5px;background:var(--separator)}
+  .role-dot{grid-area:dot;align-self:center;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+  .role-title{grid-area:title;font-size:17px;font-weight:600;line-height:1.3}
+  .role-org{grid-area:org;font-size:15px;color:var(--secondary);margin-top:1px}
+  .role-dates{grid-area:dates;font-size:15px;color:var(--secondary);font-variant-numeric:tabular-nums}
 
   /* ===== Sections ===== */
   section{margin-top:36px}
@@ -235,7 +262,11 @@
     transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
   }
   .js .project:active{transform:scale(.98)}
-  .project .eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--tint)}
+  .project .eyebrow,.sheet .eyebrow{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--tint)}
+  .sheet .eyebrow{margin-bottom:4px}
+  /* the card a stat widget links to flashes once, so the eye lands on it */
+  .project:target,#experience:target .career{animation:ping 1.6s ease-out .25s backwards}
+  @keyframes ping{0%,35%{box-shadow:0 0 0 3px var(--tint)}100%{box-shadow:0 0 0 3px transparent}}
   .project h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin-top:4px}
   .project-open{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
   .js .project-open::after{content:"";position:absolute;inset:0;border-radius:var(--radius-xl)}
@@ -332,7 +363,9 @@
   .sheet .metrics{margin-top:6px}
   .outcome .label{color:var(--tint)}
 
-  .footer{max-width:calc(var(--content) + 2 * var(--gutter));margin:36px auto 0;padding:0 var(--pad-r) 0 var(--pad-l);text-align:center;color:var(--secondary-strong);font-size:13px}
+  .footer{max-width:calc(var(--content) + 2 * var(--gutter));margin:36px auto 0;padding:0 var(--pad-r) 0 var(--pad-l);text-align:center;color:var(--secondary-strong);font-size:13px;line-height:1.5}
+  .footer p + p{margin-top:6px}
+  .footer a{color:var(--tint);font-weight:600}
 
   :focus-visible{outline:2px solid var(--tint);outline-offset:2px}
   .row:focus-visible,.seg:focus-visible{outline-offset:-3px}
@@ -366,6 +399,7 @@
     .card,.list,.project,.chip,.metric,.segmented{outline:1px solid transparent;outline-offset:-1px}
     .tabbar::before,.segmented::before{forced-color-adjust:none;background:Highlight}
     .tab[aria-current="true"],.seg[aria-selected="true"]{forced-color-adjust:none;color:HighlightText}
+    .tl i,.role-dot{forced-color-adjust:none;background:CanvasText}
   }
   /* on desktop the list rows are separate cards, so they get the outline, not the grid */
   @media (min-width:1024px) and (prefers-contrast:more){
@@ -380,7 +414,7 @@
   /* ===== Hover (pointer devices only; touch keeps the iOS press states) ===== */
   @media (hover:hover){
     a.row:hover{background-image:linear-gradient(var(--fill),var(--fill))}
-    .action:hover,.nav-btn:hover{background:var(--glass-strong)}
+    .action:hover,.nav-btn:hover,.widget:hover{background:var(--glass-strong)}
     .navbar.scrolled .nav-btn:hover{background:var(--fill)}
     .close:hover{color:var(--label)}
     .tab:not([aria-current]):hover,.seg[aria-selected="false"]:hover{color:var(--tint)}
@@ -407,6 +441,8 @@
     .large-title{font-size:40px}
     .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
     .project:last-child:nth-child(odd){grid-column:1 / -1}
+    .role{grid-template-columns:10px minmax(0,1fr) auto;grid-template-areas:"dot title dates" ". org dates"}
+    .role-dates{align-self:center;text-align:right}
 
     /* project details: centered form sheet instead of a bottom sheet */
     .sheet{
@@ -445,6 +481,14 @@
     .list .row,.list .row:first-child,.list .row:last-child{background-color:var(--card);border-radius:var(--radius-lg);padding:16px}
     .list .row + .row::before{display:none}
     #expertise .row-title{font-weight:600}
+    .list .row.wide{grid-column:span 2} /* email is the main way in, so it gets the wide card */
+
+    /* roles read as one line each: a ledger under the tenure bar */
+    .career{padding:20px 24px 6px}
+    .tl-labels{font-size:13px}
+    /* fixed outer columns, so every row's org and dates line up like a table */
+    .role{grid-template-columns:10px 15rem minmax(0,1fr) 10rem;grid-template-areas:"dot title org dates";align-items:center;column-gap:16px}
+    .role-org{margin-top:0}
 
     .projects{grid-template-columns:repeat(3,minmax(0,1fr))}
     .project:last-child:nth-child(odd){grid-column:auto}
@@ -499,37 +543,72 @@
       <p class="subtitle">DevOps &amp; Platform Engineer</p>
       <p class="status glass"><span class="dot" aria-hidden="true"></span>AWS · Kubernetes · Terraform</p>
 
+      <!-- the header button already opens the resume, so these are the ways to reach me -->
       <div class="actions">
-        <a class="action glass" href="resume/TimurDjigkaevDevopsCV.pdf" target="_blank" rel="noopener">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume
-        </a>
         <a class="action glass" href="mailto:timur.djigkaev@gmail.com">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Mail
         </a>
-        <a class="action glass" href="https://github.com/dzhigkaev" target="_blank" rel="noopener">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>GitHub
+        <a class="action glass" href="https://t.me/Djigkaev" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.8 2.5 11.2l6.1 2.2 1.9 6.2 3-3.4 4.7 3.6z"/><path d="M8.6 13.4 18 7"/></svg>Telegram
         </a>
         <a class="action glass" href="https://www.linkedin.com/in/djigkaev" target="_blank" rel="noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>LinkedIn
+        </a>
+        <a class="action glass" href="https://github.com/dzhigkaev" target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>GitHub
         </a>
       </div>
     </div>
 
     <div class="widgets">
-      <div class="widget glass"><div class="num">5+</div><div class="lbl">Years in Production</div></div>
-      <div class="widget glass"><div class="num">30%</div><div class="lbl">Cloud Cost Reduction</div></div>
-      <div class="widget glass"><div class="num">50%</div><div class="lbl">Faster Deployments</div></div>
+      <a class="widget glass" href="#experience"><div class="num">5+</div><div class="lbl">Years in Production</div><span class="sr-only">, see experience</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="widget glass" href="#proj-cost"><div class="num">30%</div><div class="lbl">Cloud Cost Reduction</div><span class="sr-only">, see the project</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="widget glass" href="#proj-3tier"><div class="num">50%</div><div class="lbl">Faster Deployments</div><span class="sr-only">, see the project</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
     </div>
 
     <!-- ===== About ===== -->
     <section class="intro-about" aria-labelledby="about-h">
       <div class="section-head"><h2 class="section-title" id="about-h">About</h2></div>
       <div class="card about">
-        <p><strong>5+ years building and running production infrastructure on AWS:</strong> Kubernetes on EKS, Terraform, and CI/CD.</p>
-        <p class="about-more">I build CI/CD pipelines with GitHub Actions and Jenkins, operate EKS clusters, and automate infrastructure with Terraform and Helm. Security is part of the daily work: least-privilege IAM, Kubernetes RBAC, Secrets Manager, and TLS across all environments. I monitor with Prometheus and Grafana, keep cloud costs in check, and use AI tooling (GitHub Copilot, Claude Code, MCP integrations) in real infrastructure workflows.</p>
+        <p><strong>I build and secure the AWS and Kubernetes infrastructure that high-traffic services run on.</strong></p>
+        <p class="about-more">At Meta, I provision AWS with Terraform modules and GitOps. I rolled out least-privilege IAM, Kubernetes RBAC, AWS Secrets Manager, and TLS across every environment, moved EKS node scaling from CloudWatch alarms to Cluster Autoscaler to fix pods stuck in Pending, and set up canary and blue/green releases so a bad release is caught before it reaches all traffic.</p>
+        <p class="about-more">I built MCP integrations that let AI assistants help with troubleshooting and documentation, and I use Claude Code and GitHub Copilot every day. Every AI-written change gets a human review before it ships.</p>
       </div>
     </section>
   </div>
+
+  <!-- ===== Experience: the bar is the timeline at a glance, the list says it in words =====
+       Bar widths are months in each role (.tl.at-* in the CSS); update them with the next role change -->
+  <section id="experience" aria-labelledby="xp-h">
+    <div class="section-head"><h2 class="section-title" id="xp-h">Experience</h2></div>
+    <div class="card career">
+      <div class="timeline" aria-hidden="true">
+        <div class="tl at-fat"><i></i><div class="tl-labels"><span>2019</span></div></div>
+        <div class="tl at-mck"><i></i><div class="tl-labels"><span>2020</span></div></div>
+        <div class="tl at-meta"><i></i><div class="tl-labels"><span>2021</span><span>Today</span></div></div>
+      </div>
+      <ol class="roles">
+        <li class="role">
+          <span class="role-dot at-meta" aria-hidden="true"></span>
+          <h3 class="role-title">Platform Engineer</h3>
+          <p class="role-org">Meta · Chicago, IL</p>
+          <p class="role-dates"><time datetime="2021-08">Aug 2021</time> – Present</p>
+        </li>
+        <li class="role">
+          <span class="role-dot at-mck" aria-hidden="true"></span>
+          <h3 class="role-title">DevOps Engineer</h3>
+          <p class="role-org">McKesson · San Francisco, CA</p>
+          <p class="role-dates"><time datetime="2020-03">Mar 2020</time> – <time datetime="2021-08">Aug 2021</time></p>
+        </li>
+        <li class="role">
+          <span class="role-dot at-fat" aria-hidden="true"></span>
+          <h3 class="role-title">Automation Engineer</h3>
+          <p class="role-org">First American Title · San Francisco, CA</p>
+          <p class="role-dates"><time datetime="2019-01">Jan 2019</time> – <time datetime="2020-03">Mar 2020</time></p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
   <!-- ===== Core Expertise (Settings-style list) ===== -->
   <section id="expertise" aria-labelledby="exp-h">
@@ -564,8 +643,8 @@
     <div class="section-head"><h2 class="section-title" id="proj-h">Projects</h2></div>
     <div class="projects">
 
-      <article class="project">
-        <p class="eyebrow">Kubernetes · Delivery</p>
+      <article class="project" id="proj-eks">
+        <p class="eyebrow">Meta · Kubernetes</p>
         <h3><button class="project-open" type="button" aria-haspopup="dialog">EKS Autoscaling &amp; Progressive Delivery</button></h3>
         <p class="summary">Replaced CloudWatch node scaling with Cluster Autoscaler on EKS and set up blue/green and canary releases for high-traffic services.</p>
         <ul class="chips" aria-label="Stack"><li class="chip">EKS</li><li class="chip">Cluster Autoscaler</li><li class="chip">Argo Rollouts</li><li class="chip">Helm</li><li class="chip">+2<span class="sr-only"> more</span></li></ul>
@@ -578,9 +657,10 @@
         </div>
       </article>
 
-      <article class="project">
-        <p class="eyebrow">Infrastructure as Code</p>
+      <article class="project" id="proj-3tier">
+        <p class="eyebrow">McKesson · Terraform</p>
         <h3><button class="project-open" type="button" aria-haspopup="dialog">3-Tier Service Review System on AWS</button></h3>
+        <p class="summary">Built every environment from the same Terraform modules and added Jenkins pipelines for frontend and backend.</p>
         <div class="metrics"><div class="metric"><b>80%</b><span>less manual build time</span></div><div class="metric"><b>50%</b><span>faster deployments</span></div></div>
         <ul class="chips" aria-label="Stack"><li class="chip">Terraform</li><li class="chip">VPC</li><li class="chip">ALB</li><li class="chip">ASG</li><li class="chip">+2<span class="sr-only"> more</span></li></ul>
         <div class="more" aria-hidden="true"><span>Read case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
@@ -592,9 +672,10 @@
         </div>
       </article>
 
-      <article class="project">
-        <p class="eyebrow">Observability · FinOps</p>
+      <article class="project" id="proj-cost">
+        <p class="eyebrow">McKesson · Observability</p>
         <h3><button class="project-open" type="button" aria-haspopup="dialog">Monitoring Migration &amp; Cloud Cost Reduction</button></h3>
+        <p class="summary">Moved monitoring from Datadog to Prometheus and Grafana on EKS, then rightsized AWS resources and tuned autoscaling.</p>
         <div class="metrics"><div class="metric"><b>30%</b><span>lower cloud costs</span></div></div>
         <ul class="chips" aria-label="Stack"><li class="chip">Prometheus</li><li class="chip">Grafana</li><li class="chip">Helm</li><li class="chip">EKS</li><li class="chip">+2<span class="sr-only"> more</span></li></ul>
         <div class="more" aria-hidden="true"><span>Read case study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
@@ -673,30 +754,11 @@
   <!-- ===== Contact ===== -->
   <section id="contact" aria-labelledby="contact-h">
     <div class="section-head"><h2 class="section-title" id="contact-h">Get in Touch</h2></div>
+    <!-- Certifications already link to Credly just above, so it isn't repeated here -->
     <div class="list">
-      <a class="row" href="mailto:timur.djigkaev@gmail.com">
+      <a class="row wide" href="mailto:timur.djigkaev@gmail.com">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></div>
-        <div class="row-body"><div class="row-title">Contact Me</div><div class="row-sub">timur.djigkaev@gmail.com</div></div>
-        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="row" href="https://t.me/Djigkaev" target="_blank" rel="noopener">
-        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.8 2.5 11.2l6.1 2.2 1.9 6.2 3-3.4 4.7 3.6z"/><path d="M8.6 13.4 18 7"/></svg></div>
-        <div class="row-body"><div class="row-title">Telegram</div><div class="row-sub">@Djigkaev</div></div>
-        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="row" href="resume/TimurDjigkaevDevopsCV.pdf" download>
-        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
-        <div class="row-body"><div class="row-title">Download Resume</div><div class="row-sub">PDF</div></div>
-        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="row" href="https://www.credly.com/users/timur-dzhigkaev/badges#credly" target="_blank" rel="noopener">
-        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg></div>
-        <div class="row-body"><div class="row-title">View Certifications</div><div class="row-sub">Credly</div></div>
-        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="row" href="https://github.com/dzhigkaev" target="_blank" rel="noopener">
-        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
-        <div class="row-body"><div class="row-title">GitHub Profile</div><div class="row-sub">github.com/dzhigkaev</div></div>
+        <div class="row-body"><div class="row-title">Email</div><div class="row-sub">timur.djigkaev@gmail.com</div></div>
         <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </a>
       <a class="row" href="https://www.linkedin.com/in/djigkaev" target="_blank" rel="noopener">
@@ -704,19 +766,38 @@
         <div class="row-body"><div class="row-title">LinkedIn</div><div class="row-sub">in/djigkaev</div></div>
         <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </a>
+      <a class="row" href="https://t.me/Djigkaev" target="_blank" rel="noopener">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.8 2.5 11.2l6.1 2.2 1.9 6.2 3-3.4 4.7 3.6z"/><path d="M8.6 13.4 18 7"/></svg></div>
+        <div class="row-body"><div class="row-title">Telegram</div><div class="row-sub">@Djigkaev</div></div>
+        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="row" href="https://github.com/dzhigkaev" target="_blank" rel="noopener">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+        <div class="row-body"><div class="row-title">GitHub Profile</div><div class="row-sub">github.com/dzhigkaev</div></div>
+        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="row" href="resume/TimurDjigkaevDevopsCV.pdf" download>
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
+        <div class="row-body"><div class="row-title">Download Resume</div><div class="row-sub">PDF</div></div>
+        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">© 2026 Timur Djigkaev. All rights reserved.</footer>
+<footer class="footer">
+  <!-- proof for the security claims above: anyone can check the deploy workflow -->
+  <p>This site deploys through GitHub OIDC with no stored AWS keys, to a private S3 bucket behind CloudFront. <a href="https://github.com/dzhigkaev/alaniacloud" target="_blank" rel="noopener">View the source</a></p>
+  <p>© 2026 Timur Djigkaev. All rights reserved.</p>
+</footer>
 
 <!-- ===== Project details: bottom sheet (native modal dialog) ===== -->
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-inner">
     <div class="grabber" aria-hidden="true"></div>
     <div class="sheet-head">
-      <h2 id="sheetTitle" tabindex="-1">Project details</h2>
+      <div><p class="eyebrow" id="sheetEyebrow"></p><h2 id="sheetTitle" tabindex="-1">Project details</h2></div>
       <button class="close" id="closeSheet" type="button" aria-label="Close">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -829,6 +910,7 @@
   // ===== Project sheet =====
   const sheet = document.getElementById('sheet');
   const sheetTitle = document.getElementById('sheetTitle');
+  const sheetEyebrow = document.getElementById('sheetEyebrow');
   const sheetBody = document.getElementById('sheetBody');
   const closeBtn = document.getElementById('closeSheet');
   const phone = matchMedia('(max-width: 767px)');
@@ -838,6 +920,7 @@
     if (sheet.open) return;
     opener = btn;
     sheetTitle.textContent = btn.textContent;
+    sheetEyebrow.textContent = article.querySelector('.eyebrow').textContent;
     sheetBody.replaceChildren(...[...article.querySelector('.project-details').children].map((n) => n.cloneNode(true)));
     sheet.showModal();
     sheet.scrollTop = 0;

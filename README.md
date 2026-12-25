@@ -97,8 +97,9 @@ npm test
 `tests/serve.js`, a small static server that sends the same CSP and security
 headers as CloudFront and serves only the paths the deploy uploads. The tests
 cover section navigation, the skills tabs, the project sheet (close button,
-Esc, backdrop, swipe), horizontal overflow from 375 to 1440 px wide, broken
-links, and console or CSP errors.
+Esc, backdrop, swipe), the experience list, stat widgets linking to their
+projects, horizontal overflow from 375 to 1440 px wide, broken links, and
+console or CSP errors.
 
 ---
 
